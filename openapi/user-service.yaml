@@ -1,0 +1,77 @@
+openapi: 3.0.0
+info:
+  title: User Service API
+  version: 1.0.0
+  description: API to manage users for a microservices-based system
+
+servers:
+  - url: http://localhost:3001
+    description: Local Dev Server
+
+paths:
+  /users:
+    post:
+      summary: Create a new user
+      description: Creates a user with name and email
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewUser'
+      responses:
+        '201':
+          description: User created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Missing fields or invalid request
+
+  /users/{id}:
+    get:
+      summary: Get user by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: User found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: User not found
+
+components:
+  schemas:
+    NewUser:
+      type: object
+      required:
+        - name
+        - email
+      properties:
+        name:
+          type: string
+          example: Alice
+        email:
+          type: string
+          example: alice@example.com
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          example: abc123xyz
+        name:
+          type: string
+          example: Alice
+        email:
+          type: string
+          example: alice@example.com
